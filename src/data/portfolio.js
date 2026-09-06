@@ -50,8 +50,5 @@ export const experiences = [
     skills: ["Vue.js", "Laravel", "Tailwind CSS"]
   }
 ];
-export const aboutMe = [
   ""
-
-]
 

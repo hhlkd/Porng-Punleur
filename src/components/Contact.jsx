@@ -2,10 +2,17 @@
 import { motion } from 'framer-motion'
 import { useState } from 'react'
 import emailjs from 'emailjs-com'
+import { portfolioData } from '../data/portfolio'
 import useScrollReveal from '../hooks/useScrollReveal'
 
-// Initialize EmailJS
-emailjs.init(import.meta.env.VITE_EMAILJS_PUBLIC_KEY || 'your_public_key')
+const emailJsPublicKey = import.meta.env.VITE_EMAILJS_PUBLIC_KEY
+const emailJsServiceId = import.meta.env.VITE_EMAILJS_SERVICE_ID
+const emailJsTemplateId = import.meta.env.VITE_EMAILJS_TEMPLATE_ID
+const recipientEmail = import.meta.env.VITE_TO_EMAIL || portfolioData.email
+
+if (emailJsPublicKey) {
+  emailjs.init(emailJsPublicKey)
+}
 
 export default function Contact() {
   const { ref: contactRef, isInView: contactInView } = useScrollReveal()
@@ -49,15 +56,19 @@ export default function Contact() {
     setError('')
     
     try {
-      // Send email via EmailJS
+      if (!emailJsPublicKey || !emailJsServiceId || !emailJsTemplateId) {
+        throw new Error('EmailJS is not configured')
+      }
+
       await emailjs.send(
-        import.meta.env.VITE_EMAILJS_SERVICE_ID || 'your_service_id',
-        import.meta.env.VITE_EMAILJS_TEMPLATE_ID || 'your_template_id',
+        emailJsServiceId,
+        emailJsTemplateId,
         {
           from_name: form.name,
           from_email: form.email,
+          reply_to: form.email,
           message: form.message,
-          to_email: import.meta.env.VITE_TO_EMAIL || 'your-email@example.com',
+          to_email: recipientEmail,
         }
       )
       
@@ -68,7 +79,9 @@ export default function Contact() {
       setTimeout(() => setSent(false), 3000)
       setForm({ name: '', email: '', message: '' })
     } catch (err) {
-      setError('Failed to send message. Please try again.')
+      setError(err.message === 'EmailJS is not configured'
+        ? 'Email service is not configured yet. Please add the EmailJS values to .env.local.'
+        : 'Failed to send message. Please try again.')
       console.error('Error:', err)
     } finally {
       setLoading(false)
@@ -107,7 +120,7 @@ export default function Contact() {
 
             <div className="space-y-3">
               {[
-                { icon: 'bi-envelope-fill', text: 'porngpunleu@email.com' },
+                { icon: 'bi-envelope-fill', text: portfolioData.email },
                 { icon: 'bi-geo-alt', text: 'Phnom Penh, Cambodia' },
                 { icon: 'bi-briefcase-fill', text: 'Available for freelance' },
               ].map(({ icon, text }) => (

@@ -35,6 +35,8 @@ Email: {{from_email}}
 
 Message:
 {{message}}
+
+Reply to: {{reply_to}}
 ```
 
 4. **Get Your Credentials**
@@ -50,7 +52,7 @@ Message:
      VITE_EMAILJS_PUBLIC_KEY=your_public_key
      VITE_EMAILJS_SERVICE_ID=your_service_id
      VITE_EMAILJS_TEMPLATE_ID=your_template_id
-     VITE_TO_EMAIL=your-email@example.com
+   VITE_TO_EMAIL=punleu.business@gmail.com
      ```
 
 ## Step 3: Set Up Telegram Bot (Optional - Telegram Alerts)
