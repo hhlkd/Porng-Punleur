@@ -107,7 +107,7 @@ export default function Hero() {
                 transition-all duration-200">
               Hire Me
             </button>
-            <a href="/Porng%20Punlue.pdf" download
+            <a href="/Porng%20Punlue%20_CV.pdf" download
               className="px-6 py-3 rounded-lg text-sm font-medium
                 border border-gray-200 dark:border-gray-700
                 text-gray-600 dark:text-gray-300
@@ -165,7 +165,7 @@ export default function Hero() {
             shadow-2xl shadow-violet-500/20 hidden md:flex
             animate-[avatarFloat_4s_ease-in-out_infinite]">
             <div className="w-full h-full rounded-2xl overflow-hidden bg-gray-100 dark:bg-gray-800">
-                <img src='https://res.cloudinary.com/dlfbpzhic/image/upload/v1785317407/Me1_qa9ant.png' alt="avatar" className="w-full h-full object-cover" />
+                <img src='https://res.cloudinary.com/dlfbpzhic/image/upload/v1796715865/ME_cv_fh5m0r.jpg' alt="avatar" className="w-full h-full object-cover" />
               </div>
           </div>
 

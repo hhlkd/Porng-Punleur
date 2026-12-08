@@ -14,21 +14,29 @@ export const portfolioData = {
     FaceBook: 'https://www.facebook.com/punleur.ptk.9/',
     instagram: 'https://www.instagram.com/_ur_sunset/',
   },
-  resume: '/Porng Punlue Cv.pdf',
+  resume: '/Porng Punlue cv.pdf',
 };
 
 export const skills = [
   {
     category: "Frontend",
-    items: ["React", "JavaScript", "TypeScript", "Tailwind CSS", "HTML/CSS", "Framer Motion"]
+    items: ["React", "JavaScript","Vue 3", "TypeScript", "Tailwind CSS", "HTML/CSS", "Framer Motion"]
   },
   {
     category: "Backend",
     items: ["Node.js", "Express", "MongoDB", "PostgreSQL", "RESTful APIs", "Firebase"]
   },
   {
+    category: "Mobile Development",
+    items: ["Flutter", "Dart","Firebase"]
+  },
+  {
+    category: "Databases & APIs",
+    items: ["MongoDB","MySQL","Supabase", "PostgreSQL", "Firebase"]
+  },
+  {
     category: "Tools & Others",
-    items: ["Git", "GitHub", "VS Code", "Figma", "Webpack", "Vite"]
+    items: ["Git", "GitHub", "VS Code","Postman", "Figma", "Webpack", "Vite","Vercel", "Netlify", "Heroku","Render","Railway"]
   }
 ];
 
@@ -48,6 +56,15 @@ export const experiences = [
     duration: "3month",
     description: "Assisted in developing and maintaining client websites, collaborated with the design team to implement responsive layouts, and gained hands-on experience with web technologies.",
     skills: ["Vue.js", "Laravel", "Tailwind CSS"]
+  },
+  {
+    id: 3,
+    company: "Archariyak Hospitality",
+    position: "IT oficer Intern",
+    duration: "3month",
+    description: "Assisted in maintaining and supporting the company's IT infrastructure, including hardware and software troubleshooting.",
+    skills: ["Windows", "Troubleshooting","Quide all employees using the IT systems"]
+
   }
 ];
   ""
